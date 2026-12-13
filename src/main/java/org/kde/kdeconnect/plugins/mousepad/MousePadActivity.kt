@@ -447,12 +447,9 @@ plugin.sendLeftClick()
 }
 }
 private fun sendMiddleClick() {
-        val mpris = KdeConnect.getInstance().getDevicePlugin<MprisPlugin>(plugin.device.deviceId)
-        val player = mpris?.playingPlayer
-        if (player != null) {
-            player.playPause()
-        } else {
-            plugin.sendKeyPress(" ")
+        if (::keyListenerView.isInitialized) {
+            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
         }
     }
 private fun sendRightClick() {
