@@ -1,4 +1,3 @@
-kotlin
 /*
  * SPDX-FileCopyrightText: 2014 Ahmed I. Khalil <ahmedibrahimkhali@gmail.com>
  *
@@ -449,13 +448,13 @@ plugin.sendLeftClick()
 }
 }
 private fun sendMiddleClick() {
-val mpris = KdeConnect.getInstance().getDevicePlugin(plugin.device.deviceId)
-val player = mpris?.playingPlayer ?: mpris?.players?.firstOrNull()
-if (player != null) {
-player.playPause()
-} else {
-plugin.sendMiddleClick()
-}
+    val mpris = KdeConnect.getInstance().getDevicePlugin<MprisPlugin>(plugin.device.deviceId)
+    val player = mpris?.playingPlayer ?: mpris?.players?.firstOrNull()
+    if (player != null) {
+        player.playPause()
+    } else {
+        plugin.sendMiddleClick()
+    }
 }
 private fun sendRightClick() {
 plugin.sendRightClick()
