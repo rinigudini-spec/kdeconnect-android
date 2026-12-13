@@ -283,7 +283,6 @@ class MousePadActivity :
         if (mMousePadGestureDetector.onTouchEvent(event)) {
             return true
         }
-Используйте код с осторожностью.
 if (mDetector.onTouchEvent(event)) {
 return true
 }
@@ -470,18 +469,19 @@ showKeyboard()
 }
 }
 private fun hideKeyboard() {
-val imm = getSystemService()
-if (::keyListenerView.isInitialized) {
-imm?.hideSoftInputFromWindow(keyListenerView.windowToken, 0)
-}
-}
-private fun showKeyboard() {
-val imm = getSystemService()
-if (::keyListenerView.isInitialized) {
-keyListenerView.requestFocus()
-imm?.showSoftInput(keyListenerView, 0)
-}
-}
+        val imm = getSystemService<InputMethodManager>()
+        if (::keyListenerView.isInitialized) {
+            imm?.hideSoftInputFromWindow(keyListenerView.windowToken, 0)
+        }
+    }
+
+    private fun showKeyboard() {
+        val imm = getSystemService<InputMethodManager>()
+        if (::keyListenerView.isInitialized) {
+            keyListenerView.requestFocus()
+            imm?.showSoftInput(keyListenerView, 0)
+        }
+    }
 private fun showCompose() {
 val intent = Intent(this, ComposeSendActivity::class.java).apply {
 putExtra(ComposeSendActivity.EXTRA_DEVICE_ID, plugin.device.deviceId)
