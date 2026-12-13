@@ -447,14 +447,14 @@ plugin.sendLeftClick()
 }
 }
 private fun sendMiddleClick() {
-    val mpris = KdeConnect.getInstance().getDevicePlugin<MprisPlugin>(plugin.device.deviceId)
-    val player = mpris?.playingPlayer ?: mpris?.players?.firstOrNull()
-    if (player != null) {
-        player.playPause()
-    } else {
-        plugin.sendMiddleClick()
+        val mpris = KdeConnect.getInstance().getDevicePlugin<MprisPlugin>(plugin.device.deviceId)
+        val player = mpris?.playingPlayer
+        if (player != null) {
+            player.playPause()
+        } else {
+            plugin.sendKeyPress(" ")
+        }
     }
-}
 private fun sendRightClick() {
 plugin.sendRightClick()
 }
