@@ -447,10 +447,11 @@ plugin.sendLeftClick()
 }
 }
     private fun sendMiddleClick() {
-        val np = org.kde.kdeconnect.NetworkPacket("kdeconnect.mpris.request")
-        np["action"] = "PlayPause"
-        plugin.device.sendPacket(np)
-    }
+        val runCmd = KdeConnect.getInstance().getDevicePlugin<org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin>(plugin.device.deviceId)
+        val firstCommandKey = runCmd?.commandList?.keys?.firstOrNull()
+        if (firstCommandKey != null) {
+            runCmd.runCommand(firstCommandKey)
+        }
 private fun sendRightClick() {
 plugin.sendRightClick()
 }
