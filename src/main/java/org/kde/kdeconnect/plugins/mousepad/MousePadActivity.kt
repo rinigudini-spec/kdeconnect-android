@@ -447,11 +447,11 @@ plugin.sendLeftClick()
 }
 }
     private fun sendMiddleClick() {
-        if (::keyListenerView.isInitialized) {
-            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_SPACE))
-            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_SPACE))
-        }
+        val np = org.kde.kdeconnect.NetworkPacket("kdeconnect.mousepad.request")
+        np["key"] = " "
+        plugin.device.sendPacket(np)
     }
+
 
 private fun sendRightClick() {
 plugin.sendRightClick()
