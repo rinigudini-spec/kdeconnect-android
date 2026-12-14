@@ -446,12 +446,13 @@ dragging = false
 plugin.sendLeftClick()
 }
 }
-private fun sendMiddleClick() {
+    private fun sendMiddleClick() {
         if (::keyListenerView.isInitialized) {
-            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
-            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE))
+            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_SPACE))
+            keyListenerView.dispatchKeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_SPACE))
         }
     }
+
 private fun sendRightClick() {
 plugin.sendRightClick()
 }
