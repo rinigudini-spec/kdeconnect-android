@@ -21,7 +21,6 @@ import org.kde.kdeconnect.ui.PermissionsAlertDialogFragment
 import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.ActivityBigscreenBinding
-private const val EXTRA_DEVICE_ID = "deviceId"
 
 class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
 
@@ -51,7 +50,7 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
             binding.micButton.visibility = View.INVISIBLE
         }
 
-        plugin = KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
+        plugin = KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(intent.getStringExtra("deviceId"))
             ?: return finish()
         binding.root.addDeviceDisconnectedOverlay(plugin.device)
 
@@ -115,7 +114,7 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
         val id = item.itemId
         if (id == R.id.menu_use_mouse_and_keyboard) {
             val intent = Intent(this, MousePadActivity::class.java).apply {
-                putExtra(MousePadActivity.EXTRA_DEVICE_ID, plugin.device.deviceId)
+                putExtra(MousePadActivity."deviceId", plugin.device.deviceId)
             }
             startActivity(intent)
             return true
@@ -130,7 +129,7 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
     }
 
     companion object {
-        const val EXTRA_DEVICE_ID = "deviceId"
+        const val "deviceId" = "deviceId"
     }
 }
 
