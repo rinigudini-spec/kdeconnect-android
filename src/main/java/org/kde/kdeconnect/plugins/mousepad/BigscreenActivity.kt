@@ -114,7 +114,7 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
         val id = item.itemId
         if (id == R.id.menu_use_mouse_and_keyboard) {
             val intent = Intent(this, MousePadActivity::class.java).apply {
-                putExtra(MousePadActivity."deviceId", plugin.device.deviceId)
+                putExtra("deviceId", plugin.device.deviceId)
             }
             startActivity(intent)
             return true
