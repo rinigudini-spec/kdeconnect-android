@@ -5,7 +5,6 @@
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
  */
 package org.kde.kdeconnect.plugins.mousepad
-private const val EXTRA_DEVICE_ID = "deviceId"
 import android.Manifest
 import android.content.Intent
 import android.os.Bundle
@@ -22,7 +21,7 @@ import org.kde.kdeconnect.ui.PermissionsAlertDialogFragment
 import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.ActivityBigscreenBinding
-
+private const val EXTRA_DEVICE_ID = "deviceId"
 class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
 
     private lateinit var plugin: MousePadPlugin
