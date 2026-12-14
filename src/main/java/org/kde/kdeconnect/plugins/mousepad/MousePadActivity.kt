@@ -448,7 +448,7 @@ plugin.sendLeftClick()
 }
     private fun sendMiddleClick() {
         val runCmd = KdeConnect.getInstance().getDevicePlugin<org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin>(plugin.device.deviceId)
-        val firstCommandKey = runCmd?.commandList?.keys?.firstOrNull()
+        val firstCommandKey = runCmd?.commandList?.firstOrNull()?.key
         if (firstCommandKey != null) {
             runCmd.runCommand(firstCommandKey)
         }
@@ -573,3 +573,4 @@ companion object {
         private const val MIN_DRAGGING_DISTANCE_SQUARED = 25.0f
     }
 }
+
