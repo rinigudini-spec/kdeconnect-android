@@ -460,11 +460,11 @@ plugin.sendLeftClick()
             runCmd.runCommand(firstCommandKey)
         }
     }
-private fun runRemoteCommand(cmdKey: String) {
+    private fun runRemoteCommand(cmdKey: String) {
         val runCmd = KdeConnect.getInstance().getDevicePlugin<org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin>(plugin.device.deviceId)
         val target = runCmd?.commandList?.find { it.key == cmdKey } ?: runCmd?.commandList?.firstOrNull()
         if (target != null) {
-            runCmd.runCommand(target.key)
+            runCmd?.runCommand(target.key)
         }
     }
     private fun sendRightClick() {
