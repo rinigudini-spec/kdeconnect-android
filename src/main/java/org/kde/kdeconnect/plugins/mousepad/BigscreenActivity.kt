@@ -22,6 +22,7 @@ import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.ActivityBigscreenBinding
 private const val EXTRA_DEVICE_ID = "deviceId"
+
 class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
 
     private lateinit var plugin: MousePadPlugin
