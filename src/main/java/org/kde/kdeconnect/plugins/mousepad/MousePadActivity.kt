@@ -563,10 +563,11 @@ onBackPressedDispatcher.onBackPressed()
 return true
 }
 companion object {
-const val EXTRA_DEVICE_ID = "deviceId"
-private const val MIN_DISTANCE_TO_SEND_SCROLL = 2.5f // touch gesture scroll
-private const val DIRECTION_LOCK_RATIO = 0.5f
-private const val STANDARD_DPI = 240.0f // = hdpi
-private const val MIN_DRAGGING_DISTANCE_SQUARED = 25.0f // distance squared to move after a double tap to start dragging
-}
+        const val EXTRA_DEVICE_ID = "deviceId"
+
+        private const val MIN_DISTANCE_TO_SEND_SCROLL = 2.5f
+        private const val DIRECTION_LOCK_RATIO = 0.5f
+        private const val STANDARD_DPI = 240.0f
+        private const val MIN_DRAGGING_DISTANCE_SQUARED = 25.0f
+    }
 }
