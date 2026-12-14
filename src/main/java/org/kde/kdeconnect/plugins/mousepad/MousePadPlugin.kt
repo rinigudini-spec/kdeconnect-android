@@ -45,7 +45,7 @@ class MousePadPlugin : Plugin() {
                 R.drawable.tv_remote_24px
             ) { parentActivity ->
                 val intent = Intent(parentActivity, BigscreenActivity::class.java).apply {
-                    putExtra(BigscreenActivity.EXTRA_DEVICE_ID, device.deviceId)
+                    putExtra(BigscreenActivity."deviceId", device.deviceId)
                 }
                 parentActivity.startActivity(intent)
             }
