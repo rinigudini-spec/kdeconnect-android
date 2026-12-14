@@ -452,9 +452,11 @@ plugin.sendLeftClick()
         if (firstCommandKey != null) {
             runCmd.runCommand(firstCommandKey)
         }
-private fun sendRightClick() {
-plugin.sendRightClick()
-}
+    }
+
+    private fun sendRightClick() {
+        plugin.sendRightClick()
+    }
 private fun sendScroll(x: Double, y: Double) {
 plugin.sendScroll(x, y)
 }
