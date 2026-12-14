@@ -129,7 +129,6 @@ class BigscreenActivity : BaseActivity<ActivityBigscreenBinding>() {
     }
 
     companion object {
-        const val "deviceId" = "deviceId"
     }
 }
 
