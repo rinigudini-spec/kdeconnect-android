@@ -447,12 +447,10 @@ plugin.sendLeftClick()
 }
 }
     private fun sendMiddleClick() {
-        val np = org.kde.kdeconnect.NetworkPacket("kdeconnect.mousepad.request")
-        np["key"] = " "
+        val np = org.kde.kdeconnect.NetworkPacket("kdeconnect.mpris.request")
+        np["action"] = "PlayPause"
         plugin.device.sendPacket(np)
     }
-
-
 private fun sendRightClick() {
 plugin.sendRightClick()
 }
