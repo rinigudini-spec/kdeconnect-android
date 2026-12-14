@@ -134,9 +134,16 @@ class MousePadActivity :
         setSupportActionBar(binding.toolbarLayout.toolbar)
         requireNotNull(supportActionBar).setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowHomeEnabled(true)
-        binding.mouseClickLeft.setOnClickListener { sendLeftClick() }
-        binding.mouseClickMiddle.setOnClickListener { sendMiddleClick() }
-        binding.mouseClickRight.setOnClickListener { sendRightClick() }
+        (binding.mouseClickLeft as? android.widget.ImageView)?.setImageResource(android.R.drawable.ic_media_rew)
+        (binding.mouseClickMiddle as? android.widget.ImageView)?.setImageResource(android.R.drawable.ic_media_play)
+        (binding.mouseClickRight as? android.widget.ImageView)?.setImageResource(android.R.drawable.ic_media_ff)
+        (binding.mouseClickLeft as? android.widget.TextView)?.text = "⏪"
+        (binding.mouseClickMiddle as? android.widget.TextView)?.text = "⏯"
+        (binding.mouseClickRight as? android.widget.TextView)?.text = "⏩"
+
+        binding.mouseClickLeft.setOnClickListener { runRemoteCommand("rewind_cmd") }
+        binding.mouseClickMiddle.setOnClickListener { runRemoteCommand("pause_cmd") }
+        binding.mouseClickRight.setOnClickListener { runRemoteCommand("forward_cmd") }
 
         plugin = KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
@@ -453,7 +460,13 @@ plugin.sendLeftClick()
             runCmd.runCommand(firstCommandKey)
         }
     }
-
+private fun runRemoteCommand(cmdKey: String) {
+        val runCmd = KdeConnect.getInstance().getDevicePlugin<org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin>(plugin.device.deviceId)
+        val target = runCmd?.commandList?.find { it.key == cmdKey } ?: runCmd?.commandList?.firstOrNull()
+        if (target != null) {
+            runCmd.runCommand(target.key)
+        }
+    }
     private fun sendRightClick() {
         plugin.sendRightClick()
     }
