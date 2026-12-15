@@ -160,6 +160,9 @@ class MousePadActivity :
         keyListenerView = binding.keyListener
         keyListenerView.setDeviceId(plugin.device.deviceId)
         ViewCompat.setOnApplyWindowInsetsListener(keyListenerView, this)
+        keyListenerView.clearFocus()
+        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+
 
         plugin.preferences.registerOnSharedPreferenceChangeListener(this)
 
