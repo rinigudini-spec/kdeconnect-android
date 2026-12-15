@@ -504,7 +504,7 @@ startActivity(intent)
 private fun applyPrefs() {
 if (prefsApplied) return
 val p = plugin.preferences
-val reverseScroll = p.getBoolean(getString(R.string.mousepad_scroll_direction), false)
+val reverseScroll = p.getBoolean(getString(R.string.mousepad_scroll_direction), true)
 scrollDirection = if (reverseScroll) -1 else 1
 var scrollSensitivity = p.getInt(getString(R.string.mousepad_scroll_sensitivity), 100)
 if (scrollSensitivity == 0) scrollSensitivity = 1
@@ -529,18 +529,15 @@ val sensitivitySetting = p.getString(
 getString(R.string.mousepad_sensitivity_key),
 getString(R.string.mousepad_default_sensitivity),
 )
-val accelerationProfileName = p.getString(
-getString(R.string.mousepad_acceleration_profile_key),
-getString(R.string.mousepad_default_acceleration_profile),
-) ?: getString(R.string.mousepad_default_acceleration_profile)
+val accelerationProfileName = "strong"
 mPointerAccelerationProfile = PointerAccelerationProfileFactory.getProfileWithName(accelerationProfileName)
 singleTapAction = ClickType.fromString(singleTapSetting)
-doubleTapAction = ClickType.fromString(doubleTapSetting)
+doubleTapAction = ClickType.NONE
 tripleTapAction = ClickType.fromString(tripleTapSetting)
 when (sensitivitySetting) {
 "slowest" -> mCurrentSensitivity = 0.2f
 "aboveSlowest" -> mCurrentSensitivity = 0.5f
-"default" -> mCurrentSensitivity = 1.0f
+"default" -> mCurrentSensitivity = 1.5f
 "aboveDefault" -> mCurrentSensitivity = 1.5f
 "fastest" -> mCurrentSensitivity = 2.0f
 else -> {
@@ -548,15 +545,14 @@ mCurrentSensitivity = 1.0f
 return
 }
 }
-if (p.getBoolean("pref_mousepad_show_keyboard", true)) {
-if (hasWindowFocus()) {
-showKeyboard()
+if (p.getBoolean("pref_mousepad_show_keyboard", false)) {
+    if (hasWindowFocus()) {
+        showKeyboard()
+    } else {
+        pendingShowKeyboard = true
+    }
 } else {
-// Defer until the window gains focus, see pendingShowKeyboard.
-pendingShowKeyboard = true
-}
-} else {
-hideKeyboard()
+    hideKeyboard()
 }
 if (p.getBoolean(getString(R.string.mousepad_mouse_buttons_enabled_pref), true)) {
 binding.mouseButtons.visibility = View.VISIBLE
