@@ -186,8 +186,10 @@ class MousePadActivity :
         }
     }
 
-    override fun onResume() {
+        override fun onResume() {
         applyPrefs()
+        runRemoteCommand("magnet_on")
+
 
         if (allowGyro && !gyroEnabled) {
             mSensorManager?.let {
@@ -209,7 +211,8 @@ class MousePadActivity :
         }
     }
 
-    override fun onPause() {
+        override fun onPause() {
+        runRemoteCommand("magnet_off")
         if (gyroEnabled) {
             mSensorManager?.unregisterListener(this)
             gyroEnabled = false
