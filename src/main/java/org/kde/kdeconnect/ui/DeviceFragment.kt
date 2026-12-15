@@ -183,6 +183,15 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
         }
         activity?.addMenuProvider(menuProvider, viewLifecycleOwner)
         refreshUI()
+
+        device?.let { d ->
+            if (!autoOpenedRemoteInput && d.isPaired && d.isReachable) {
+                autoOpenedRemoteInput = true
+                val intent = android.content.Intent(requireContext(), org.kde.kdeconnect.plugins.mousepad.MousePadActivity::class.java)
+                intent.putExtra("deviceId", d.deviceId)
+                startActivity(intent)
+            }
+        }
     }
 
     private fun refreshDevicesAction() {
@@ -199,7 +208,7 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
         viewModel.setRefreshing(refreshing = false)
         super.onPause()
     }
-
+private var autoOpenedRemoteInput = false
     private val pluginsChangedListener =
         PluginsChangedListener { activity?.runOnUiThread { refreshUI() } }
 
